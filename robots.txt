@@ -1,3 +1,12 @@
 User-agent: *
 Allow: /
-Sitemap: http://ybybgo.github.io/sitemap.xml
+
+Sitemap: https://ybybgo.github.io/sitemap.xml
+Sitemap: https://ybybgo.github.io/toddler-meal-plan/sitemap.xml
+Sitemap: https://ybybgo.github.io/baby-meal-plan/sitemap.xml
+Sitemap: https://ybybgo.github.io/milk-transition-guide/sitemap.xml
+Sitemap: https://ybybgo.github.io/tooth-calculator/sitemap.xml
+Sitemap: https://ybybgo.github.io/daycare-ai-shortlist/sitemap.xml
+Sitemap: https://ybybgo.github.io/seoul-buffet-dol-budget/sitemap.xml
+Sitemap: https://ybybgo.github.io/ai-level-test/sitemap.xml
+Sitemap: https://ybybgo.github.io/ai-custom-setup/sitemap.xml
