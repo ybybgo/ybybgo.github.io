@@ -20,4 +20,28 @@
     <url>
         <loc>{{ '/tools/' | absolute_url }}</loc>
     </url>
+    <url>
+        <loc>{{ '/toddler-meal-plan/' | absolute_url }}</loc>
+    </url>
+    <url>
+        <loc>{{ '/baby-meal-plan/' | absolute_url }}</loc>
+    </url>
+    <url>
+        <loc>{{ '/milk-transition-guide/' | absolute_url }}</loc>
+    </url>
+    <url>
+        <loc>{{ '/tooth-calculator/' | absolute_url }}</loc>
+    </url>
+    <url>
+        <loc>{{ '/daycare-ai-shortlist/' | absolute_url }}</loc>
+    </url>
+    <url>
+        <loc>{{ '/seoul-buffet-dol-budget/' | absolute_url }}</loc>
+    </url>
+    <url>
+        <loc>{{ '/ai-level-test/' | absolute_url }}</loc>
+    </url>
+    <url>
+        <loc>{{ '/ai-custom-setup/' | absolute_url }}</loc>
+    </url>
 </urlset>
