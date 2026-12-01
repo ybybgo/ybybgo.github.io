@@ -7,33 +7,83 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="youbean.ko 육아 도구 모음">
 <meta property="og:url" content="https://ybybgo.github.io/tools/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--bg:#fff;--ink:#222;--muted:#666;--line:#eee}
-@media (prefers-color-scheme:dark){:root{--bg:#17160f;--ink:#f1eedf;--muted:#b5af97;--line:#333}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:32px 16px}
-h1{font-size:1.5rem;margin:0 0 4px}p.lead{color:var(--muted);margin:0 0 24px}
-h2{font-size:1rem;color:var(--muted);margin:28px 0 8px}
-ul{list-style:none;padding:0;margin:0}li{border-bottom:1px solid var(--line);padding:12px 0}
-a{color:inherit;font-weight:700;text-decoration:none}a:hover{text-decoration:underline}
-li span{display:block;color:var(--muted);font-size:.9rem}
-footer{margin-top:32px;color:var(--muted);font-size:.9rem}
-</style></head><body><main>
-<h1>육아 도구 모음</h1>
+/* Same tone as /ai-custom-setup/guide/: black ink, thick borders, hard offset shadows, yellow highlight.
+   Each section gets its own color so the hub reads at a glance. */
+:root{--ink:#0E0E10;--paper:#FFFDF5;--yellow:#FFE600;--pink:#FF9ECF;--mint:#7FE3B8;--sky:#8FCBFF;--orange:#FFB45E;--lilac:#C9AEFF;--line:3px solid var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:var(--line);font-weight:900;background:var(--yellow)}
+.top a{font-size:14px;font-weight:800;border:2px solid var(--ink);padding:4px 10px;text-decoration:none;background:#fff}
+section{padding:36px 0;border-bottom:var(--line)}
+.hero{background:var(--ink);color:#fff}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;background:var(--yellow);color:var(--ink);padding:5px 10px;margin-bottom:14px}
+h1{font-size:clamp(32px,8vw,58px);font-weight:900;line-height:1.1;letter-spacing:-.03em}
+h1 mark{background:var(--yellow);color:var(--ink);padding:0 .12em}
+.lead{font-size:17px;margin-top:16px;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips a{font-weight:800;font-size:14px;text-decoration:none;color:var(--ink);border:2px solid #fff;padding:6px 12px}
+h2{display:flex;align-items:center;gap:10px;font-size:clamp(22px,4.5vw,30px);font-weight:900;margin-bottom:18px}
+h2 span{font-size:13px;font-weight:800;background:var(--ink);color:#fff;padding:3px 8px}
+.grid{display:grid;gap:14px}
+.card{display:block;text-decoration:none;border:var(--line);box-shadow:5px 5px 0 var(--ink);padding:16px 18px;background:#fff;transition:transform .08s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.card:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.card b{display:flex;justify-content:space-between;gap:10px;font-size:19px;font-weight:900;line-height:1.3}
+.card b::after{content:"→";flex:none}
+.card small{display:block;font-size:15px;margin-top:6px}
+.card .tag{display:inline-block;font-size:12px;font-weight:800;border:2px solid var(--ink);background:#fff;padding:1px 7px;margin-bottom:8px}
+.eat .card{background:var(--yellow)} .eat .card:nth-child(2){background:var(--orange)} .eat .card:nth-child(3){background:var(--pink)}
+.grow .card{background:var(--mint)} .grow .card:nth-child(2){background:var(--sky)} .grow .card:nth-child(3){background:var(--lilac)}
+.ai .card{background:var(--ink);color:#fff} .ai .card .tag{background:var(--yellow);color:var(--ink)} .ai .card{box-shadow:5px 5px 0 var(--yellow)}
+.ai .card:hover{box-shadow:7px 7px 0 var(--yellow)}
+@media(min-width:760px){.grid.ai .card:first-child{grid-column:auto}}
+#eat{background:#FFF6C9} #grow{background:#E6FAF0} #ai{background:#FFE3F1}
+footer{padding:28px 16px;font-size:14px;text-align:center;font-weight:700}
+footer a{background:var(--yellow);padding:2px 6px;text-decoration:none;border:2px solid var(--ink)}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}.grid .card:first-child{grid-column:1/-1}}
+</style></head><body>
+<div class="top"><span>youbean.ko</span><a href="https://www.instagram.com/youbean.ko/" rel="noopener">@youbean.ko</a></div>
+
+<section class="hero"><div class="wrap">
+<span class="eyebrow">무료 · 바로 쓰는 8가지</span>
+<h1>육아 <mark>도구</mark> 모음</h1>
 <p class="lead">공개 연구와 공식 자료로 확인해서, 바로 쓰게 만든 도구예요.</p>
-<h2>먹기</h2><ul>
-<li><a href="/toddler-meal-plan/">유아식 식단표 1주일</a><span>돌 이후 어른과 아기가 같은 재료로 먹는 식단, 장보기·레시피</span></li>
-<li><a href="/baby-meal-plan/">이유식 식단표 (초기~완료기)</a><span>7단계 식단, 새 재료 3일 체크</span></li>
-<li><a href="/milk-transition-guide/">분유→우유 전환 기록표</a><span>돌 전후 7일 식사표, 우유 거부 대처</span></li>
-</ul>
-<h2>발달·준비</h2><ul>
-<li><a href="/tooth-calculator/">아기 이 나는 시기 계산기</a><span>첫 이 개월수로 젖니 20개 시기 계산</span></li>
-<li><a href="/daycare-ai-shortlist/">어린이집 비교 방법</a><span>대기 후보를 AI로 추리는 법, 정보공개포털 항목</span></li>
-<li><a href="/seoul-buffet-dol-budget/">서울 뷔페 돌잔치 예산표</a><span>항목별 비용, 견적 비교, 체크리스트</span></li>
-</ul>
-<h2>AI</h2><ul>
-<li><a href="/ai-level-test/">육아 AI 레벨 테스트</a><span>12문항 셀프체크</span></li>
-<li><a href="/ai-custom-setup/">AI·광고 1:1 실무 점검</a><span>인플루언서·1인 사업자용</span></li>
-</ul>
-<footer>만든 사람: <a href="https://www.instagram.com/youbean.ko/" rel="noopener">@youbean.ko</a></footer>
-</main></body></html>
+<div class="chips">
+<a href="#eat" style="background:var(--yellow)">🍚 먹기</a>
+<a href="#grow" style="background:var(--mint)">🌱 발달·준비</a>
+<a href="#ai" style="background:var(--pink)">🤖 AI</a>
+</div>
+</div></section>
+
+<section id="eat"><div class="wrap">
+<h2>🍚 먹기 <span>3</span></h2>
+<div class="grid eat">
+<a class="card" href="/toddler-meal-plan/"><span class="tag">돌 이후</span><b>유아식 식단표 1주일</b><small>어른과 아기가 같은 재료로 먹는 식단, 장보기·레시피</small></a>
+<a class="card" href="/baby-meal-plan/"><span class="tag">초기~완료기</span><b>이유식 식단표</b><small>7단계 식단, 새 재료 3일 체크</small></a>
+<a class="card" href="/milk-transition-guide/"><span class="tag">돌 전후</span><b>분유→우유 전환 기록표</b><small>7일 식사표, 우유 거부 대처</small></a>
+</div>
+</div></section>
+
+<section id="grow"><div class="wrap">
+<h2>🌱 발달·준비 <span>3</span></h2>
+<div class="grid grow">
+<a class="card" href="/tooth-calculator/"><span class="tag">계산기</span><b>아기 이 나는 시기 계산기</b><small>첫 이 개월수로 젖니 20개 시기 계산</small></a>
+<a class="card" href="/daycare-ai-shortlist/"><span class="tag">어린이집</span><b>어린이집 비교 방법</b><small>대기 후보를 AI로 추리는 법, 정보공개포털 항목</small></a>
+<a class="card" href="/seoul-buffet-dol-budget/"><span class="tag">돌잔치</span><b>서울 뷔페 돌잔치 예산표</b><small>항목별 비용, 견적 비교, 체크리스트</small></a>
+</div>
+</div></section>
+
+<section id="ai"><div class="wrap">
+<h2>🤖 AI <span>2</span></h2>
+<div class="grid ai">
+<a class="card" href="/ai-level-test/"><span class="tag">12문항</span><b>육아 AI 레벨 테스트</b><small>나는 AI를 얼마나 쓰고 있을까? 셀프체크</small></a>
+<a class="card" href="/ai-custom-setup/"><span class="tag">1:1</span><b>AI·광고 실무 점검</b><small>인플루언서·1인 사업자용</small></a>
+</div>
+</div></section>
+
+<footer>만든 사람 <a href="https://www.instagram.com/youbean.ko/" rel="noopener">@youbean.ko</a></footer>
+</body></html>
