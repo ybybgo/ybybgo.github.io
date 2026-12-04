@@ -11,9 +11,11 @@
     {% for page in site.pages %}
     {% if page.layout != nil %}
     {% if page.layout != 'feed' %}
+    {% unless page.url contains '/assets/' or page.url contains 'README' or page.url == '/tag/' or page.url == '/category/' or page.url contains '/page' %}
     <url>
         <loc>{{ page.url | remove: 'index.html' | absolute_url }}</loc>
     </url>
+    {% endunless %}
     {% endif %}
     {% endif %}
     {% endfor %}
