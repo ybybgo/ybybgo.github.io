@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claude Code 캡컷 연동 세팅 | 촬영본으로 캡컷 초안 자동 만들기 - youbean.ko</title>
+<meta name="description" content="Claude Code로 PC 캡컷 프로젝트를 자동으로 만드는 세팅 방법. 초안 폴더 위치(Mac·Windows), 기준 프로젝트, 규칙 파일, 첫 요청 예시, 주의할 점.">
+<link rel="canonical" href="https://ybybgo.github.io/claude-capcut/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="촬영본만 주면 캡컷 초안까지 | youbean.ko">
+<meta property="og:description" content="Claude Code × PC 캡컷 세팅 5단계와 주의할 점.">
+<meta property="og:url" content="https://ybybgo.github.io/claude-capcut/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+/* layout: /tools/ 허브와 같은 굵은 테두리 + 원색 블록, 섹션마다 색 하나, 카드 안에 '한 일 / 알게 된 것 / 체험수업에서' 3단 */
+:root{
+  --ink:#0E0E10;--paper:#FFFDF5;--card:#FFFFFF;
+  --yellow:#FFE600;--pink:#FF9CCB;--mint:#7BE3B6;--sky:#8CCBFF;--orange:#FFB54D;--lilac:#C9B6FF;
+  --muted:#4A4A52;--line:3px solid var(--ink);
+  --sans:Pretendard,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;word-break:keep-all;font-size:16px}
+a{color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--card);border-bottom:var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:14px;font-weight:900}
+.top a{font-size:14px;font-weight:800;border:2px solid var(--ink);padding:4px 10px;background:var(--yellow);text-decoration:none}
+.hero{border-bottom:var(--line);background:
+ radial-gradient(circle at 92% 20%,var(--pink) 0 46px,transparent 47px),
+ radial-gradient(circle at 82% 80%,var(--sky) 0 30px,transparent 31px),
+ radial-gradient(circle at 5% 90%,var(--mint) 0 24px,transparent 25px),var(--paper)}
+.hero .wrap{padding-block:40px 34px}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;background:var(--ink);color:var(--yellow);padding:5px 10px;margin-bottom:14px;letter-spacing:.02em}
+h1{font-size:clamp(32px,8vw,56px);font-weight:900;line-height:1.14;letter-spacing:-.03em;text-wrap:balance}
+mark{display:inline-block;background:var(--yellow);color:var(--ink);padding:0 .12em;line-height:1.02;vertical-align:baseline}
+h1 mark{margin-top:.08em}
+.lead{font-size:17px;margin-top:16px;max-width:36em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips a{font-weight:800;font-size:14px;border:2px solid var(--ink);padding:6px 12px;box-shadow:3px 3px 0 var(--ink);background:var(--card);text-decoration:none}
+.chips a:nth-child(1){background:var(--yellow)}.chips a:nth-child(2){background:var(--sky)}.chips a:nth-child(3){background:var(--pink)}.chips a:nth-child(4){background:var(--mint)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+.stat{border:2px solid var(--ink);background:var(--card);padding:10px 12px}
+.stat b{display:block;font-size:26px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+section{border-bottom:var(--line);background:var(--bg,var(--paper))}
+section>.wrap{padding-block:38px}
+.sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sec-h span{font-size:13px;font-weight:900;border:2px solid var(--ink);padding:3px 9px;background:var(--c)}
+h2{font-size:clamp(23px,5vw,31px);font-weight:900;line-height:1.2;text-wrap:balance}
+.sec-sub{margin-bottom:20px;color:var(--muted);max-width:38em}
+.grid{display:grid;gap:18px}
+@media(min-width:780px){.grid.two{grid-template-columns:1fr 1fr}}
+.card{min-width:0;background:var(--card);border:var(--line);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column}
+.card h3{font-size:20px;font-weight:900;line-height:1.3;padding:14px 16px;border-bottom:var(--line);background:var(--c);text-wrap:balance}
+.card .body{padding:14px 16px 16px;display:grid;gap:12px;flex:1}
+.lbl{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.04em;border:2px solid var(--ink);padding:1px 7px;margin-bottom:4px;background:var(--card)}
+.lbl.found{background:var(--c)}
+.card p{font-size:15px}
+.src{font-size:12.5px;color:var(--muted)}
+.lock{margin-top:auto;border:2px dashed var(--ink);padding:12px;background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(14,14,16,.05) 9px 11px)}
+.lock .lbl{background:var(--ink);color:var(--yellow);border-color:var(--ink)}
+.lock ul{list-style:none;display:grid;gap:4px;font-size:14px;font-weight:700}
+.lock li::before{content:"▸ ";}
+.open{list-style:none;display:grid;gap:6px;font-size:14.5px}
+.open li{border:2px solid var(--ink);padding:6px 10px;background:var(--paper)}
+.open li.hide{color:var(--muted);background:repeating-linear-gradient(135deg,var(--paper) 0 9px,#ECEAE2 9px 11px);font-weight:700}
+
+/* keyword bars */
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.6em;align-items:center;gap:8px;font-size:13.5px}
+.bar .k{font-weight:700;line-height:1.25}
+.bar .t{height:16px;border:2px solid var(--ink);background:var(--card);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--c);border-right:2px solid var(--ink);min-width:3px}
+.bar .v{font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.bar.ai .t i{background:var(--lilac)}
+
+/* title before/after */
+.ba{display:grid;gap:6px;font-size:14px}
+.ba div{border:2px solid var(--ink);padding:7px 10px}
+.ba .b{background:#ECEAE2;text-decoration:line-through;text-decoration-thickness:2px}
+.ba .a{background:var(--c);font-weight:700}
+.ba em{font-style:normal;font-size:12px;font-weight:900;display:block}
+
+/* skip-rate compare */
+.skip{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skip div{border:2px solid var(--ink);padding:10px;text-align:center}
+.skip div:first-child{background:var(--c)}
+.skip b{display:block;font-size:28px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.skip small{display:block;font-size:12.5px}
+
+.tpl{display:grid;gap:8px}
+.tpl div{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--ink);padding:8px 10px;background:var(--paper)}
+.tpl b{flex:0 0 auto;font-weight:900;border:2px solid var(--ink);background:var(--c);padding:0 6px;font-size:13px}
+.tpl span{font-size:14px;min-width:0}
+
+/* class CTA */
+.class{--bg:var(--lilac)}
+.class .box{background:var(--card);border:var(--line);box-shadow:6px 6px 0 var(--ink);padding:20px}
+.class ol{list-style:none;counter-reset:n;display:grid;gap:8px;margin:14px 0 18px}
+.class ol li{counter-increment:n;display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.class ol li::before{content:counter(n);flex:0 0 26px;height:26px;display:grid;place-items:center;font-weight:900;font-size:13px;border:2px solid var(--ink);background:var(--yellow)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;font-weight:900;border:var(--line);padding:10px 16px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;background:var(--yellow);transition:transform .08s,box-shadow .08s}
+.btn.alt{background:var(--card)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:focus-visible,.chips a:focus-visible,.top a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.rules{margin-top:18px;display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
+footer .wrap{padding-block:26px;font-size:13px;color:var(--muted);display:grid;gap:6px}
+footer b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style><style>code{font-size:14px;background:#F1EFE6;border:1px solid #ccc;padding:2px 5px;word-break:break-all}footer{padding:24px 0;font-size:13px;color:var(--muted)}footer span{display:block;margin-bottom:6px}.card ul li{margin-bottom:4px}</style></head><body>
+<header class="top"><div class="wrap"><span>youbean.ko</span><a href="https://ybybgo.github.io/">도구 모음</a></div></header>
+<div class="hero"><div class="wrap">
+<span class="eyebrow">자료 나눔 · Claude Code × PC 캡컷</span>
+<h1>촬영본만 주면<br><mark>캡컷 초안</mark>까지</h1>
+<p class="lead">Claude Code가 PC 캡컷에 바로 열리는 프로젝트를 만들어 줘요. 컷, 자막, 번호 라벨이 트랙마다 살아 있어서 나는 열어서 다듬기만 하면 돼요. 세팅 순서와 꼭 지킬 규칙을 정리했어요.</p>
+<div class="chips"><a href="#how">어떻게 되나</a><a href="#setup">세팅 5단계</a><a href="#prompt">첫 요청 예시</a><a href="#care">주의할 점</a></div>
+</div></div>
+
+<section id="how" style="--c:var(--yellow)"><div class="wrap">
+<div class="sec-h"><span>원리</span></div>
+<h2>화면을 클릭하지 않고, 프로젝트 파일을 만들어요</h2>
+<p class="sec-sub">캡컷 PC 앱은 프로젝트(초안)를 내 컴퓨터 폴더에 파일로 저장해요. Claude Code가 이 폴더에 새 프로젝트를 만들어 두면, 캡컷을 열었을 때 목록에 그대로 떠요.</p>
+<div class="grid two">
+<div class="card"><h3>화면 제어 방식</h3><div class="body"><p>AI가 마우스와 키보드를 잡고 캡컷을 직접 클릭해요. 그동안 컴퓨터를 같이 쓸 수 없고 느려요. 화면 녹화처럼 앱을 꼭 눌러야 하는 일에만 써요.</p></div></div>
+<div class="card"><h3>파일 방식 (이 가이드)</h3><div class="body"><p>AI가 프로젝트 파일만 써요. 캡컷을 건드리지 않으니 그동안 나는 노트북으로 다른 일을 해요. 결과는 편집 가능한 타임라인이에요(구운 영상 아님).</p></div></div>
+</div>
+</div></section>
+
+<section id="setup" style="--c:var(--sky)"><div class="wrap">
+<div class="sec-h"><span>세팅 5단계</span></div>
+<h2>처음 한 번만 해 두면 돼요</h2>
+<div class="grid">
+<div class="card"><h3>1. 기준 프로젝트 하나를 손으로 만들기</h3><div class="body"><p>내 릴스 하나를 캡컷에서 직접 만들어 두세요. 자막 폰트·크기·그림자, 번호 라벨 색, 자막 위치가 이 프로젝트에서 복사돼요. 가장 반응 좋았던 릴스로 하면 톤이 그대로 이어져요.</p></div></div>
+<div class="card"><h3>2. 초안 폴더 위치 알려 주기</h3><div class="body">
+<p><span class="lbl">Mac</span><br><code>~/Movies/CapCut/User Data/Projects/com.lveditor.draft</code></p>
+<p><span class="lbl">Windows</span><br><code>%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft</code></p>
+<p>기본 위치예요. 바꿨다면 캡컷 설정의 초안 저장 위치를 확인해 Claude에게 알려 주세요.</p></div></div>
+<div class="card"><h3>3. 원본 영상 폴더 정하기</h3><div class="body"><p>폰에서 옮긴 영상·사진을 영문 이름 폴더 하나에 모아 두세요. 클라우드 동기화 폴더는 파일 잠금 때문에 덮어쓰기가 실패할 수 있어서 피하는 게 좋아요. 폴더를 안 정해도 "최근 3개월 중 이 제품 나오는 영상 골라 줘"처럼 고르는 일부터 맡길 수 있어요.</p></div></div>
+<div class="card"><h3>4. 규칙 파일(CLAUDE.md)에 적어 둘 것</h3><div class="body"><ul style="padding-left:1.2em">
+<li>있는 프로젝트는 지우거나 덮어쓰지 않기. 항상 새 이름으로 만들기</li>
+<li>고치기 전에 프로젝트 폴더 백업하기</li>
+<li>원본은 자르기만 하고 클립을 따로 두기, 자막은 텍스트 트랙으로</li>
+<li>내가 연 프로젝트는 읽기만 하기</li>
+<li>내 폰트에 없는 글자 쓰지 않기</li>
+</ul></div></div>
+<div class="card"><h3>5. 첫 요청 보내기</h3><div class="body"><p>아래 예시처럼 소재, 길이, 구성, 기준 프로젝트 이름을 한 번에 말해 주세요. 끝나면 캡컷을 열어 목록에서 새 프로젝트를 확인하면 돼요.</p></div></div>
+</div>
+</div></section>
+
+<section id="prompt" style="--c:var(--pink)"><div class="wrap">
+<div class="sec-h"><span>첫 요청 예시</span></div>
+<h2>이렇게 말하면 돼요</h2>
+<div class="card"><div class="body"><p style="white-space:pre-line">"Movies/아기식사 폴더 영상으로 20초 릴스 초안 만들어 줘.
+'○○ 릴스' 프로젝트 스타일 그대로 쓰고, 새 이름으로 만들어.
+첫 컷은 아기가 먹는 장면, 번호 라벨 3개, 마지막은 '저장해두세요'.
+자막은 한 컷에 한 줄, 내 말투로. 나레이션 대본도 같이 줘."</p></div></div>
+</div></section>
+
+<section id="care" style="--c:var(--mint)"><div class="wrap">
+<div class="sec-h"><span>주의할 점</span></div>
+<h2>이건 꼭 알고 쓰세요</h2>
+<div class="grid two">
+<div class="card"><h3>공식 기능이 아니에요</h3><div class="body"><p>캡컷이 공개한 연동이 아니라 저장 파일 구조를 이용하는 방법이에요. 캡컷 업데이트로 구조가 바뀌면 안 될 수 있고, 일부 버전은 앱이 만든 초안 파일을 암호화해요. 새 프로젝트를 만드는 건 대체로 되지만, 막히면 버전을 확인하세요.</p></div></div>
+<div class="card"><h3>고칠 땐 캡컷을 끄고</h3><div class="body"><p>새 프로젝트를 만드는 건 캡컷이 켜져 있어도 돼요. 하지만 이미 연 프로젝트를 파일로 고치면, 캡컷이 저장하면서 그 수정을 덮어써요. 고칠 땐 캡컷을 끄고 백업한 뒤에 하세요.</p></div></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<span><b>경로 출처</b> 캡컷 초안 기본 위치·암호화 관련: <a href="https://raw.githubusercontent.com/renezander030/capcut-cli/master/docs/version-support.md" rel="noopener">capcut-cli 버전 지원 문서</a>. 실제 사용은 Mac 캡컷 데스크톱에서 2026년 10~12월에 확인했어요.</span>
+<span>만든 사람 <a href="https://www.instagram.com/youbean.ko/" rel="noopener"><b>동글마미 @youbean.ko</b></a></span>
+</div></footer>
+</body></html>
