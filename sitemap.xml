@@ -23,6 +23,10 @@
         <loc>{{ '/tools/' | absolute_url }}</loc>
     </url>
     <url>
+        <loc>{{ '/seo-guide/' | absolute_url }}</loc>
+        <lastmod>2026-12-06</lastmod>
+    </url>
+    <url>
         <loc>{{ '/toddler-meal-plan/' | absolute_url }}</loc>
     </url>
     <url>

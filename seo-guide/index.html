@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>블로그 홈판 노출·검색노출, AI로 점검한 기록 | 키워드·사이트맵·릴스 - youbean.ko</title>
+<meta name="description" content="네이버 블로그 홈판에 뜬 글 2편과 안 뜬 글을 AI로 비교하고, 키워드 검색량 45개 실측, 사이트 제목·사이트맵 정리, 릴스 36개 첫 3초 분석까지 한 과정을 미리보기로 정리했어요.">
+<link rel="canonical" href="https://ybybgo.github.io/seo-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="홈판에 뜬 글은 딱 2편이었어요 | youbean.ko">
+<meta property="og:description" content="블로그·사이트·릴스 검색노출을 AI 에이전트와 같이 점검한 기록.">
+<meta property="og:url" content="https://ybybgo.github.io/seo-guide/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+/* layout: /tools/ 허브와 같은 굵은 테두리 + 원색 블록, 섹션마다 색 하나, 카드 안에 '한 일 / 알게 된 것 / 체험수업에서' 3단 */
+:root{
+  --ink:#0E0E10;--paper:#FFFDF5;--card:#FFFFFF;
+  --yellow:#FFE600;--pink:#FF9CCB;--mint:#7BE3B6;--sky:#8CCBFF;--orange:#FFB54D;--lilac:#C9B6FF;
+  --muted:#4A4A52;--line:3px solid var(--ink);
+  --sans:Pretendard,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;word-break:keep-all;font-size:16px}
+a{color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--card);border-bottom:var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:14px;font-weight:900}
+.top a{font-size:14px;font-weight:800;border:2px solid var(--ink);padding:4px 10px;background:var(--yellow);text-decoration:none}
+.hero{border-bottom:var(--line);background:
+ radial-gradient(circle at 92% 20%,var(--pink) 0 46px,transparent 47px),
+ radial-gradient(circle at 82% 80%,var(--sky) 0 30px,transparent 31px),
+ radial-gradient(circle at 5% 90%,var(--mint) 0 24px,transparent 25px),var(--paper)}
+.hero .wrap{padding-block:40px 34px}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;background:var(--ink);color:var(--yellow);padding:5px 10px;margin-bottom:14px;letter-spacing:.02em}
+h1{font-size:clamp(32px,8vw,56px);font-weight:900;line-height:1.14;letter-spacing:-.03em;text-wrap:balance}
+mark{display:inline-block;background:var(--yellow);color:var(--ink);padding:0 .12em;line-height:1.02;vertical-align:baseline}
+h1 mark{margin-top:.08em}
+.lead{font-size:17px;margin-top:16px;max-width:36em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips a{font-weight:800;font-size:14px;border:2px solid var(--ink);padding:6px 12px;box-shadow:3px 3px 0 var(--ink);background:var(--card);text-decoration:none}
+.chips a:nth-child(1){background:var(--yellow)}.chips a:nth-child(2){background:var(--sky)}.chips a:nth-child(3){background:var(--pink)}.chips a:nth-child(4){background:var(--mint)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+.stat{border:2px solid var(--ink);background:var(--card);padding:10px 12px}
+.stat b{display:block;font-size:26px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+section{border-bottom:var(--line);background:var(--bg,var(--paper))}
+section>.wrap{padding-block:38px}
+.sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sec-h span{font-size:13px;font-weight:900;border:2px solid var(--ink);padding:3px 9px;background:var(--c)}
+h2{font-size:clamp(23px,5vw,31px);font-weight:900;line-height:1.2;text-wrap:balance}
+.sec-sub{margin-bottom:20px;color:var(--muted);max-width:38em}
+.grid{display:grid;gap:18px}
+@media(min-width:780px){.grid.two{grid-template-columns:1fr 1fr}}
+.card{min-width:0;background:var(--card);border:var(--line);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column}
+.card h3{font-size:20px;font-weight:900;line-height:1.3;padding:14px 16px;border-bottom:var(--line);background:var(--c);text-wrap:balance}
+.card .body{padding:14px 16px 16px;display:grid;gap:12px;flex:1}
+.lbl{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.04em;border:2px solid var(--ink);padding:1px 7px;margin-bottom:4px;background:var(--card)}
+.lbl.found{background:var(--c)}
+.card p{font-size:15px}
+.src{font-size:12.5px;color:var(--muted)}
+.lock{margin-top:auto;border:2px dashed var(--ink);padding:12px;background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(14,14,16,.05) 9px 11px)}
+.lock .lbl{background:var(--ink);color:var(--yellow);border-color:var(--ink)}
+.lock ul{list-style:none;display:grid;gap:4px;font-size:14px;font-weight:700}
+.lock li::before{content:"▸ ";}
+.open{list-style:none;display:grid;gap:6px;font-size:14.5px}
+.open li{border:2px solid var(--ink);padding:6px 10px;background:var(--paper)}
+.open li.hide{color:var(--muted);background:repeating-linear-gradient(135deg,var(--paper) 0 9px,#ECEAE2 9px 11px);font-weight:700}
+
+/* keyword bars */
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.6em;align-items:center;gap:8px;font-size:13.5px}
+.bar .k{font-weight:700;line-height:1.25}
+.bar .t{height:16px;border:2px solid var(--ink);background:var(--card);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--c);border-right:2px solid var(--ink);min-width:3px}
+.bar .v{font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.bar.ai .t i{background:var(--lilac)}
+
+/* title before/after */
+.ba{display:grid;gap:6px;font-size:14px}
+.ba div{border:2px solid var(--ink);padding:7px 10px}
+.ba .b{background:#ECEAE2;text-decoration:line-through;text-decoration-thickness:2px}
+.ba .a{background:var(--c);font-weight:700}
+.ba em{font-style:normal;font-size:12px;font-weight:900;display:block}
+
+/* skip-rate compare */
+.skip{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skip div{border:2px solid var(--ink);padding:10px;text-align:center}
+.skip div:first-child{background:var(--c)}
+.skip b{display:block;font-size:28px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.skip small{display:block;font-size:12.5px}
+
+.tpl{display:grid;gap:8px}
+.tpl div{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--ink);padding:8px 10px;background:var(--paper)}
+.tpl b{flex:0 0 auto;font-weight:900;border:2px solid var(--ink);background:var(--c);padding:0 6px;font-size:13px}
+.tpl span{font-size:14px;min-width:0}
+
+/* class CTA */
+.class{--bg:var(--lilac)}
+.class .box{background:var(--card);border:var(--line);box-shadow:6px 6px 0 var(--ink);padding:20px}
+.class ol{list-style:none;counter-reset:n;display:grid;gap:8px;margin:14px 0 18px}
+.class ol li{counter-increment:n;display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.class ol li::before{content:counter(n);flex:0 0 26px;height:26px;display:grid;place-items:center;font-weight:900;font-size:13px;border:2px solid var(--ink);background:var(--yellow)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;font-weight:900;border:var(--line);padding:10px 16px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;background:var(--yellow);transition:transform .08s,box-shadow .08s}
+.btn.alt{background:var(--card)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:focus-visible,.chips a:focus-visible,.top a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.rules{margin-top:18px;display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
+footer .wrap{padding-block:26px;font-size:13px;color:var(--muted);display:grid;gap:6px}
+footer b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+
+</head><body>
+<div class="top"><div class="wrap"><a href="/tools/" style="background:none;border:0;padding:0;font-size:inherit;font-weight:900">youbean.ko</a><a href="https://www.instagram.com/youbean.ko/" rel="noopener">@youbean.ko</a></div></div>
+
+<div class="hero"><div class="wrap">
+<span class="eyebrow">미리보기 · AI 에이전트와 같이 한 검색노출 작업</span>
+<h1>홈판에 뜬 글은<br>딱 <mark>2편</mark>이었어요</h1>
+<p class="lead">어린이집 입소 1·2편은 하루 1,000명 넘게 들어오는데, 나머지 글은 검색 유입이 하루 100명도 안 됐어요. 그래서 감 대신 데이터로 이유부터 확인하고 블로그, 사이트, 릴스를 다시 짰어요. 무엇을 했고 무엇을 알게 됐는지까지만 여기 담았어요. 실제로 따라 하는 방법은 체험수업에서 같이 해요.</p>
+<nav class="chips" aria-label="바로가기"><a href="#blog">네이버 블로그</a><a href="#site">구글 사이트</a><a href="#reels">인스타 릴스</a><a href="#ops">운영</a></nav>
+<div class="stats">
+ <div class="stat"><b>45개</b><span>키워드 검색량 실측</span></div>
+ <div class="stat"><b>8개</b><span>도구 페이지 제목 재정비</span></div>
+ <div class="stat"><b>36개</b><span>릴스 지표 분석</span></div>
+ <div class="stat"><b>3종</b><span>릴스 템플릿으로 고정</span></div>
+</div>
+</div></div>
+
+<section id="blog" style="--bg:var(--paper);--c:var(--yellow)"><div class="wrap">
+<div class="sec-h"><span>01 블로그</span><h2>네이버 블로그</h2></div>
+<p class="sec-sub">새 글을 더 쓰기 전에, 뜬 글과 안 뜬 글이 뭐가 달랐는지부터 봤어요.</p>
+<div class="grid two">
+
+<article class="card" style="--c:var(--yellow)">
+<h3>그 2편만 뜬 이유부터 찾기</h3>
+<div class="body">
+<div><span class="lbl">한 일</span><p>홈판에 뜬 글과 안 뜬 글(칫솔, 유산균, 돌케이크 등)을 타이밍, 대상 폭, 제목, 내용, 형식, 경쟁 6가지로 나란히 비교했어요.</p></div>
+<div><span class="lbl found">알게 된 것</span><p>입소 1·2편은 신학기 입소확정이 시작된 바로 그 2주에 나갔고, 0~2세 부모 대부분이 겪는 문제를 제가 겪은 순서대로 풀었어요. 네이버 공식 기준은 없어서 이건 추정이에요.</p></div>
+<div><span class="lbl">홈판 재현 체크리스트 6개 중 2개</span>
+<ul class="open">
+ <li>시즌 2~3주 전에 발행한다</li>
+ <li>"돌 아기 엄마"보다 "0~2세 부모 전부"처럼 대상이 넓은 문제를 고른다</li>
+ <li class="hide">3 ~ 6번은 체험수업에서</li>
+</ul></div>
+<div class="lock"><span class="lbl">체험수업에서</span><ul><li>내 블로그 글을 6가지 요인으로 비교하는 표 만들기</li><li>제목에 키워드와 '막힌 지점'을 같이 넣는 공식</li></ul></div>
+</div></article>
+
+<article class="card" style="--c:var(--yellow)">
+<h3>감 말고 검색량으로 주제 고르기</h3>
+<div class="body">
+<div><span class="lbl">한 일</span><p>후보 키워드 45개의 월 검색량을 네이버 검색광고 키워드도구로 한 번에 조회했어요.</p></div>
+<div class="bars" role="img" aria-label="키워드별 월 검색량 막대">
+ <div class="bar"><span class="k">서울형키즈카페</span><span class="t"><i style="width:100%"></i></span><span class="v">142,700</span></div>
+ <div class="bar"><span class="k">부모급여</span><span class="t"><i style="width:18.4%"></i></span><span class="v">26,300</span></div>
+ <div class="bar"><span class="k">2027출산지원금</span><span class="t"><i style="width:13.9%"></i></span><span class="v">19,800</span></div>
+ <div class="bar"><span class="k">아이맞이지원금</span><span class="t"><i style="width:8.3%"></i></span><span class="v">11,870</span></div>
+ <div class="bar ai"><span class="k">챗GPT육아</span><span class="t"><i style="width:0"></i></span><span class="v">10 미만</span></div>
+</div>
+<p class="src">월 검색량(PC+모바일), 2026-11-30 조회</p>
+<div><span class="lbl found">알게 된 것</span><p>AI 육아는 네이버에서 거의 검색되지 않아요. 그래서 AI는 제목 앞이 아니라 부제로 붙여요. 예를 들면 "어린이집 3곳 비교, AI로 10분"처럼요. 아이맞이지원금은 검색량에 비해 경쟁이 낮게 나왔어요.</p></div>
+<div class="lock"><span class="lbl">체험수업에서</span><ul><li>AI 에이전트에게 검색량 조회를 맡기는 세팅</li><li>조회 결과를 제목·소제목·태그에 넣는 순서</li></ul></div>
+</div></article>
+
+</div></div></section>
+
+<section id="site" style="--bg:var(--paper);--c:var(--sky)"><div class="wrap">
+<div class="sec-h"><span>02 사이트</span><h2>구글에 걸리는 내 사이트</h2></div>
+<p class="sec-sub">릴스로 나눠 온 식단표, 계산기 같은 도구가 이미 8개 있었어요. 새로 만들기보다 이걸 검색되게 다시 포장했어요.</p>
+<div class="grid two">
+
+<article class="card" style="--c:var(--sky)">
+<h3>제목은 검색어 먼저, 이름은 뒤로</h3>
+<div class="body">
+<div><span class="lbl">한 일</span><p>도구 페이지 8개의 검색용 제목을 바꾸고, 페이지마다 대표 주소 표시와 사이트맵을 달았어요. 도구를 한곳에 모은 허브 페이지도 새로 만들었어요.</p></div>
+<div class="ba">
+ <div class="b"><em>전</em>🍚 youbean.ko 유아식 식단표</div>
+ <div class="a"><em>후</em>유아식 식단표 1주일 | 어른·아기 같이 먹는 돌 이후 식단 - youbean.ko</div>
+</div>
+<div><span class="lbl found">알게 된 것</span><p>화면 디자인과 인스타 공유 미리보기는 그대로 두고 검색용 제목만 바꿀 수 있어요. 릴스로 들어오는 사람은 달라진 걸 못 느껴요.</p></div>
+<div class="lock"><span class="lbl">체험수업에서</span><ul><li>내 페이지 제목을 검색어 기준으로 다시 쓰기</li><li>사이트맵과 허브 페이지를 AI에게 맡기는 요청 문장</li></ul></div>
+</div></article>
+
+<article class="card" style="--c:var(--sky)">
+<h3>구글·네이버에 "내 사이트예요" 알리기</h3>
+<div class="body">
+<div><span class="lbl">한 일</span><p>구글 서치콘솔에 사이트를 등록하고 사이트맵 9개를 제출했어요. 네이버 서치어드바이저 소유확인도 마쳤어요.</p></div>
+<div><span class="lbl found">지금 상태</span><p>색인을 기다리는 중이에요. 12월 1일 기준으로 유아식 식단표는 아직 구글에 안 잡혔어요. 결과가 나오면 숫자로 다시 공유할게요.</p></div>
+<div><span class="lbl found">알게 된 것</span><p>소유확인용 파일은 한 번 올리면 끝이 아니에요. 지우면 확인이 풀려서, 지우면 안 되는 파일 목록을 따로 남겨 뒀어요.</p></div>
+<div class="lock"><span class="lbl">체험수업에서</span><ul><li>소유확인 2가지 방법 중 내 사이트에 맞는 것 고르기</li><li>사이트맵 제출 직후 "가져올 수 없음"이 뜰 때 대처</li></ul></div>
+</div></article>
+
+</div></div></section>
+
+<section id="reels" style="--bg:var(--paper);--c:var(--pink)"><div class="wrap">
+<div class="sec-h"><span>03 릴스</span><h2>인스타 릴스</h2></div>
+<p class="sec-sub">블로그와 사이트로 사람을 데려오는 입구는 릴스예요. 그래서 릴스도 숫자로 다시 봤어요.</p>
+<div class="grid two">
+
+<article class="card" style="--c:var(--pink)">
+<h3>릴스 숫자를 자동으로 모으기</h3>
+<div class="body">
+<div><span class="lbl">한 일</span><p>인스타 연결로 릴스 36개의 조회, 저장, 공유, 첫 3초 건너뛰기 비율을 한 번에 모아 표로 만들었어요.</p></div>
+<div><span class="lbl found">알게 된 것</span><p>상위 3개가 같은 구조였어요. 이 월령 부모라면 누구나 궁금한 질문, 공개 연구의 숫자, 무료 자료 나눔이에요.</p>
+<ul class="open" style="margin-top:8px">
+ <li>1위 돌 이후 이유식에서 유아식으로 · 3.4만 회</li>
+ <li>2위 WHO 대근육 발달 6단계 · 2.8만 회</li>
+ <li>3위 또래 100명 중 우리 아기 위치 · 1.6만 회</li>
+</ul>
+<p class="src" style="margin-top:6px">인스타그램 인사이트, 2026-12-03 조회</p></div>
+<div class="lock"><span class="lbl">체험수업에서</span><ul><li>내 계정 릴스 지표를 자동으로 모으는 연결</li><li>모은 표에서 "터진 공식" 찾는 질문법</li></ul></div>
+</div></article>
+
+<article class="card" style="--c:var(--pink)">
+<h3>첫 3초에서 갈려요</h3>
+<div class="body">
+<div><span class="lbl">한 일</span><p>36개 릴스의 건너뛰기 비율(첫 3초 안에 넘긴 비율)을 조회수와 같이 놓고 봤어요. 중앙값은 61.5%였어요.</p></div>
+<div class="skip">
+ <div><small>건너뛰기 45% 미만 (5개)</small><b>9,101회</b><small>조회수 중앙값</small></div>
+ <div><small>건너뛰기 60% 이상</small><b>600회</b><small>안팎</small></div>
+</div>
+<div><span class="lbl found">알게 된 것</span><p>사연형은 덜 넘기지만 저장이 안 붙고, 자료 나눔형은 많이 넘기지만 남은 사람이 저장해요. 그래서 첫 3초는 사연처럼 열고 그다음에 자료를 보여 주는 쪽으로 바꿨어요. 목표는 건너뛰기 50% 미만이에요.</p></div>
+<div class="lock"><span class="lbl">체험수업에서</span><ul><li>첫 3초 한 줄을 고르는 기준</li><li>사연형 훅과 자료 나눔을 한 편에 섞는 구성</li></ul></div>
+</div></article>
+
+<article class="card" style="--c:var(--pink)">
+<h3>릴스는 템플릿 3종으로만</h3>
+<div class="body">
+<div><span class="lbl">한 일</span><p>매번 구조를 새로 짜는 시간이 가장 컸어요. 그래서 모든 릴스를 3가지 틀 중 하나로만 만들기로 했어요.</p></div>
+<div class="tpl">
+ <div><b>T1</b><span>자료 나눔형. 질문 하나, 공개 연구 숫자, 자료는 댓글로 받기</span></div>
+ <div><b>T2</b><span>AI 비포·애프터형. 결과물부터 보여 주고 AI에게 시킨 한 줄</span></div>
+ <div><b>T3</b><span>일상 + 정보 한 스푼. 클립 하나에 자막 3~4줄</span></div>
+</div>
+<div><span class="lbl found">알게 된 것</span><p>틀이 고정되면 바뀌는 건 질문과 자료뿐이에요. 화면녹화만 길게 나오는 AI 릴스는 성과가 낮아서 전체의 3분의 1 이하로 줄였어요.</p></div>
+<div class="lock"><span class="lbl">체험수업에서</span><ul><li>구간별 화면·자막 표와 자막 파일 틀</li><li>AI가 미리 뽑아 주는 촬영 컷 목록 받는 법</li></ul></div>
+</div></article>
+
+<article class="card" style="--c:var(--pink)">
+<h3>일주일 치를 한 번에</h3>
+<div class="body">
+<div><span class="lbl">한 일</span><p>한 편씩 따로 만들지 않고 단계별로 묶었어요. 기획은 AI, 촬영은 제가, 조립은 AI, 마무리와 발행은 제가 해요.</p></div>
+<ul class="open">
+ <li>일 · AI가 다음 주 3편의 대본, 자막, 캡션, 촬영 컷 목록 준비</li>
+ <li>월~화 · 컷 목록 보고 일상 중에 20분 촬영</li>
+ <li>화 · AI가 얼굴 블러하고 편집 앱에 초안 배치</li>
+ <li>수 · 제가 컷 길이만 만지고 예약 발행</li>
+</ul>
+<div><span class="lbl found">목표</span><p>주 3편을 약 2시간에. 아직 쌓는 중인 목표치예요.</p></div>
+<div class="lock"><span class="lbl">체험수업에서</span><ul><li>내 일정에 맞춘 주간 배치표 만들기</li></ul></div>
+</div></article>
+
+</div></div></section>
+
+<section id="ops" style="--bg:var(--paper);--c:var(--mint)"><div class="wrap">
+<div class="sec-h"><span>04 운영</span><h2>계속 굴러가게 하는 것</h2></div>
+<p class="sec-sub">한 번 잘하는 것보다, 일정과 근거와 연결이 매주 유지되는 게 더 어려웠어요.</p>
+<div class="grid two">
+
+<article class="card" style="--c:var(--mint)">
+<h3>일정은 노션 캘린더 하나로</h3>
+<div class="body">
+<div><span class="lbl">한 일</span><p>여기저기 흩어진 블로그·릴스 일정을 노션 콘텐츠 캘린더 하나로 합쳤어요. 같은 주제의 블로그와 릴스는 같은 주에 짝을 맞춰요.</p></div>
+<div><span class="lbl found">예시</span><p>블로그 "아기 이 나는 순서"(월 검색량 3,930)와 발달 릴스를 같은 날 내고, 블로그에서 이 나는 시기 계산기로 이어요.</p></div>
+<div class="lock"><span class="lbl">체험수업에서</span><ul><li>AI가 캘린더를 읽고 고치게 연결하기</li></ul></div>
+</div></article>
+
+<article class="card" style="--c:var(--mint)">
+<h3>근거 숫자는 직접 집계</h3>
+<div class="body">
+<div><span class="lbl">한 일</span><p>"돌 이후엔 무조건 저염?" 릴스를 위해 구립 어린이급식관리지원센터의 표준레시피 엑셀에서 만 1~2세 하루 소금·간장 양을 메뉴별로 더했어요.</p></div>
+<div><span class="lbl found">알게 된 것</span><p>공개 자료 그대로는 답이 안 나와도, 엑셀 하나를 AI가 집계하면 콘텐츠 한 편의 근거가 돼요.</p></div>
+<div class="lock"><span class="lbl">체험수업에서</span><ul><li>공공 엑셀·PDF에서 숫자 뽑아 출처까지 남기는 요청법</li></ul></div>
+</div></article>
+
+<article class="card" style="--c:var(--mint)">
+<h3>연결이 조용히 끊기지 않게</h3>
+<div class="body">
+<div><span class="lbl">한 일</span><p>인스타 연결은 기간이 지나면 끊겨요. 매주 월요일 아침에 자동으로 연장하고, 실패하면 알림이 오게 했어요.</p></div>
+<div><span class="lbl found">알게 된 것</span><p>비밀번호를 바꾸면 자동 연장으로도 못 살려요. 그때는 다시 발급해야 해서, 알림이 오면 바로 알 수 있게 해 두는 게 핵심이에요.</p></div>
+<div class="lock"><span class="lbl">체험수업에서</span><ul><li>정기 작업 예약과 실패 알림 거는 법</li></ul></div>
+</div></article>
+
+</div></div></section>
+
+<section class="class" id="class"><div class="wrap">
+<div class="box">
+<span class="eyebrow">무료 체험수업 모집 예정</span>
+<h2>여기서 막힌 부분, 내 계정으로 같이 풀어봐요</h2>
+<p style="margin-top:10px">위에서 막힌 방법들은 계정마다 순서가 달라서, 내 블로그와 인스타를 같이 보면서 하는 게 빨라요. 정식 오픈 전에 무료 체험수업을 먼저 열어요.</p>
+<ol>
+ <li>내 블로그에서 뜬 글과 안 뜬 글 비교하기</li>
+ <li>AI 에이전트로 키워드 검색량 조회하고 제목·태그에 넣기</li>
+ <li>내 사이트 제목·사이트맵 손보고 구글·네이버에 등록하기</li>
+ <li>릴스 지표 자동 수집하고 첫 3초 점검하기</li>
+ <li>템플릿과 주간 배치표, 콘텐츠 캘린더 연결하기</li>
+</ol>
+<div class="ctas">
+ <a class="btn" href="https://www.instagram.com/youbean.ko/" rel="noopener">인스타에서 소식 받기</a>
+ <a class="btn alt" href="https://ybybgo.github.io/ai-custom-setup/" rel="noopener">1:1 실무 점검 보기</a>
+</div>
+<div class="rules">
+ <span>비밀번호, 연결 키, 결제는 항상 본인이 직접 입력해요.</span>
+ <span>검색 노출이나 조회수는 약속하지 않아요. 판단 기준과 방법을 드려요.</span>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<span><b>숫자 출처</b> 키워드 검색량: 네이버 검색광고 키워드도구(2026-11-30 조회, 최근 30일 PC+모바일 합). 릴스 지표: 인스타그램 인사이트(2026-12-03 조회, 릴스 36개). 블로그 유입: 네이버 블로그 통계.</span>
+<span>홈판 노출 요인은 네이버 공식 기준이 없어 결과를 보고 판단한 추정이에요.</span>
+<span>만든 사람 <a href="https://www.instagram.com/youbean.ko/" rel="noopener"><b>동글마미 @youbean.ko</b></a></span>
+</div></footer>
+</body></html>
