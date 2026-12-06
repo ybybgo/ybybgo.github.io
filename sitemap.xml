@@ -1,53 +1,13 @@
----
----
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    {% for post in site.posts %}
-    <url>
-        <loc>{{ post.url | remove: 'index.html' | absolute_url }}</loc>
-    </url>
-    {% endfor %}
-
-    {% for page in site.pages %}
-    {% if page.layout != nil %}
-    {% if page.layout != 'feed' %}
-    {% unless page.url contains '/assets/' or page.url contains 'README' or page.url == '/tag/' or page.url == '/category/' or page.url contains '/page' %}
-    <url>
-        <loc>{{ page.url | remove: 'index.html' | absolute_url }}</loc>
-    </url>
-    {% endunless %}
-    {% endif %}
-    {% endif %}
-    {% endfor %}
-    <url>
-        <loc>{{ '/tools/' | absolute_url }}</loc>
-    </url>
-    <url>
-        <loc>{{ '/seo-guide/' | absolute_url }}</loc>
-        <lastmod>2026-12-06</lastmod>
-    </url>
-    <url>
-        <loc>{{ '/toddler-meal-plan/' | absolute_url }}</loc>
-    </url>
-    <url>
-        <loc>{{ '/baby-meal-plan/' | absolute_url }}</loc>
-    </url>
-    <url>
-        <loc>{{ '/milk-transition-guide/' | absolute_url }}</loc>
-    </url>
-    <url>
-        <loc>{{ '/tooth-calculator/' | absolute_url }}</loc>
-    </url>
-    <url>
-        <loc>{{ '/daycare-ai-shortlist/' | absolute_url }}</loc>
-    </url>
-    <url>
-        <loc>{{ '/seoul-buffet-dol-budget/' | absolute_url }}</loc>
-    </url>
-    <url>
-        <loc>{{ '/ai-level-test/' | absolute_url }}</loc>
-    </url>
-    <url>
-        <loc>{{ '/ai-custom-setup/' | absolute_url }}</loc>
-    </url>
+  <url><loc>https://ybybgo.github.io/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ybybgo.github.io/seo-guide/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ybybgo.github.io/toddler-meal-plan/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ybybgo.github.io/baby-meal-plan/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ybybgo.github.io/milk-transition-guide/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ybybgo.github.io/tooth-calculator/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ybybgo.github.io/daycare-ai-shortlist/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ybybgo.github.io/seoul-buffet-dol-budget/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ybybgo.github.io/ai-level-test/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ybybgo.github.io/ai-custom-setup/</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
