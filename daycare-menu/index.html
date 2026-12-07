@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>어린이집 식단표·표준레시피 보는 곳 | 급식관리지원센터 월간 식단 찾기 - youbean.ko</title>
+<meta name="description" content="우리 아이 어린이집 월간 식단표와 구청 어린이급식관리지원센터 표준레시피(1인 제공량·조리법)를 어디서 보는지 정리했어요. 받은 엑셀로 간장·소금 양 보는 법까지.">
+<link rel="canonical" href="https://ybybgo.github.io/daycare-menu/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="어린이집 식단표·표준레시피 보는 곳 | youbean.ko">
+<meta property="og:description" content="월간 식단표, 표준레시피, 1-2세 1인분 양념까지 보는 법.">
+<meta property="og:url" content="https://ybybgo.github.io/daycare-menu/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+/* layout: /tools/ 허브와 같은 굵은 테두리 + 원색 블록, 섹션마다 색 하나, 카드 안에 '한 일 / 알게 된 것 / 체험수업에서' 3단 */
+:root{
+  --ink:#0E0E10;--paper:#FFFDF5;--card:#FFFFFF;
+  --yellow:#FFE600;--pink:#FF9CCB;--mint:#7BE3B6;--sky:#8CCBFF;--orange:#FFB54D;--lilac:#C9B6FF;
+  --muted:#4A4A52;--line:3px solid var(--ink);
+  --sans:Pretendard,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;word-break:keep-all;font-size:16px}
+a{color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:var(--card);border-bottom:var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:14px;font-weight:900}
+.top a{font-size:14px;font-weight:800;border:2px solid var(--ink);padding:4px 10px;background:var(--yellow);text-decoration:none}
+.hero{border-bottom:var(--line);background:
+ radial-gradient(circle at 92% 20%,var(--pink) 0 46px,transparent 47px),
+ radial-gradient(circle at 82% 80%,var(--sky) 0 30px,transparent 31px),
+ radial-gradient(circle at 5% 90%,var(--mint) 0 24px,transparent 25px),var(--paper)}
+.hero .wrap{padding-block:40px 34px}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;background:var(--ink);color:var(--yellow);padding:5px 10px;margin-bottom:14px;letter-spacing:.02em}
+h1{font-size:clamp(32px,8vw,56px);font-weight:900;line-height:1.14;letter-spacing:-.03em;text-wrap:balance}
+mark{display:inline-block;background:var(--yellow);color:var(--ink);padding:0 .12em;line-height:1.02;vertical-align:baseline}
+h1 mark{margin-top:.08em}
+.lead{font-size:17px;margin-top:16px;max-width:36em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips a{font-weight:800;font-size:14px;border:2px solid var(--ink);padding:6px 12px;box-shadow:3px 3px 0 var(--ink);background:var(--card);text-decoration:none}
+.chips a:nth-child(1){background:var(--yellow)}.chips a:nth-child(2){background:var(--sky)}.chips a:nth-child(3){background:var(--pink)}.chips a:nth-child(4){background:var(--mint)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+.stat{border:2px solid var(--ink);background:var(--card);padding:10px 12px}
+.stat b{display:block;font-size:26px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+section{border-bottom:var(--line);background:var(--bg,var(--paper))}
+section>.wrap{padding-block:38px}
+.sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sec-h span{font-size:13px;font-weight:900;border:2px solid var(--ink);padding:3px 9px;background:var(--c)}
+h2{font-size:clamp(23px,5vw,31px);font-weight:900;line-height:1.2;text-wrap:balance}
+.sec-sub{margin-bottom:20px;color:var(--muted);max-width:38em}
+.grid{display:grid;gap:18px}
+@media(min-width:780px){.grid.two{grid-template-columns:1fr 1fr}}
+.card{min-width:0;background:var(--card);border:var(--line);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column}
+.card h3{font-size:20px;font-weight:900;line-height:1.3;padding:14px 16px;border-bottom:var(--line);background:var(--c);text-wrap:balance}
+.card .body{padding:14px 16px 16px;display:grid;gap:12px;flex:1}
+.lbl{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.04em;border:2px solid var(--ink);padding:1px 7px;margin-bottom:4px;background:var(--card)}
+.lbl.found{background:var(--c)}
+.card p{font-size:15px}
+.src{font-size:12.5px;color:var(--muted)}
+.lock{margin-top:auto;border:2px dashed var(--ink);padding:12px;background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(14,14,16,.05) 9px 11px)}
+.lock .lbl{background:var(--ink);color:var(--yellow);border-color:var(--ink)}
+.lock ul{list-style:none;display:grid;gap:4px;font-size:14px;font-weight:700}
+.lock li::before{content:"▸ ";}
+.open{list-style:none;display:grid;gap:6px;font-size:14.5px}
+.open li{border:2px solid var(--ink);padding:6px 10px;background:var(--paper)}
+.open li.hide{color:var(--muted);background:repeating-linear-gradient(135deg,var(--paper) 0 9px,#ECEAE2 9px 11px);font-weight:700}
+
+/* keyword bars */
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.6em;align-items:center;gap:8px;font-size:13.5px}
+.bar .k{font-weight:700;line-height:1.25}
+.bar .t{height:16px;border:2px solid var(--ink);background:var(--card);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--c);border-right:2px solid var(--ink);min-width:3px}
+.bar .v{font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.bar.ai .t i{background:var(--lilac)}
+
+/* title before/after */
+.ba{display:grid;gap:6px;font-size:14px}
+.ba div{border:2px solid var(--ink);padding:7px 10px}
+.ba .b{background:#ECEAE2;text-decoration:line-through;text-decoration-thickness:2px}
+.ba .a{background:var(--c);font-weight:700}
+.ba em{font-style:normal;font-size:12px;font-weight:900;display:block}
+
+/* skip-rate compare */
+.skip{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skip div{border:2px solid var(--ink);padding:10px;text-align:center}
+.skip div:first-child{background:var(--c)}
+.skip b{display:block;font-size:28px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.skip small{display:block;font-size:12.5px}
+
+.tpl{display:grid;gap:8px}
+.tpl div{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--ink);padding:8px 10px;background:var(--paper)}
+.tpl b{flex:0 0 auto;font-weight:900;border:2px solid var(--ink);background:var(--c);padding:0 6px;font-size:13px}
+.tpl span{font-size:14px;min-width:0}
+
+/* class CTA */
+.class{--bg:var(--lilac)}
+.class .box{background:var(--card);border:var(--line);box-shadow:6px 6px 0 var(--ink);padding:20px}
+.class ol{list-style:none;counter-reset:n;display:grid;gap:8px;margin:14px 0 18px}
+.class ol li{counter-increment:n;display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.class ol li::before{content:counter(n);flex:0 0 26px;height:26px;display:grid;place-items:center;font-weight:900;font-size:13px;border:2px solid var(--ink);background:var(--yellow)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;font-weight:900;border:var(--line);padding:10px 16px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;background:var(--yellow);transition:transform .08s,box-shadow .08s}
+.btn.alt{background:var(--card)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:focus-visible,.chips a:focus-visible,.top a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.rules{margin-top:18px;display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
+footer .wrap{padding-block:26px;font-size:13px;color:var(--muted);display:grid;gap:6px}
+footer b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style><style>code{font-size:14px;background:#F1EFE6;border:1px solid #ccc;padding:2px 5px;word-break:break-all}footer{padding:24px 0;font-size:13px;color:var(--muted)}footer span{display:block;margin-bottom:6px}.card ul li{margin-bottom:4px}</style></head><body>
+<header class="top"><div class="wrap"><span>youbean.ko</span><a href="https://ybybgo.github.io/">도구 모음</a></div></header>
+<div class="hero"><div class="wrap">
+<span class="eyebrow">자료 나눔 · 돌 이후 저염 유아식</span>
+<h1>어린이집 <mark>식단표</mark>와<br>표준레시피 보는 곳</h1>
+<p class="lead">어린이집 점심에 간장, 소금이 얼마나 들어가는지 궁금했다면 여기서 직접 볼 수 있어요. 우리 아이 어린이집 식단표, 구청 센터가 만든 표준레시피, 받은 파일 읽는 법까지 정리했어요.</p>
+<div class="chips"><a href="#mine">우리 어린이집 식단</a><a href="#center">표준레시피</a><a href="#read">파일 읽는 법</a><a href="#result">75일 더해 본 결과</a></div>
+</div></div>
+
+<section id="mine" style="--c:var(--yellow)"><div class="wrap">
+<div class="sec-h"><span>1</span></div>
+<h2>우리 아이 어린이집 식단표</h2>
+<div class="grid two">
+<div class="card"><h3>어린이집 정보공개포털</h3><div class="body"><p><a href="https://info.childcare.go.kr/" rel="noopener"><b>info.childcare.go.kr</b></a>에서 어린이집 이름으로 검색하면, 어린이집이 공시한 월간 식단표 파일을 받을 수 있는 곳이 있어요. 공시 여부와 형식은 어린이집마다 달라요.</p></div></div>
+<div class="card"><h3>어린이집 알림장, 게시판</h3><div class="body"><p>가장 빠른 건 다니는 어린이집 알림장 앱이나 현관 게시판이에요. 구청 센터 식단을 그대로 쓰는 곳이면 식단표에 센터 이름이 적혀 있어요.</p></div></div>
+</div>
+</div></section>
+
+<section id="center" style="--c:var(--sky)"><div class="wrap">
+<div class="sec-h"><span>2</span></div>
+<h2>구청 어린이급식관리지원센터 표준레시피</h2>
+<p class="sec-sub">어린이급식관리지원센터는 식품의약품안전처가 지원하고 구마다 운영하는 센터예요. 등록한 어린이집에 월간 식단표와 표준레시피를 나눠 줘요.</p>
+<div class="grid">
+<div class="card"><h3>찾아가는 순서</h3><div class="body"><ol style="padding-left:1.2em">
+<li>식약처 어린이급식관리지원센터 포털 <a href="https://dietary4u.mfds.go.kr/" rel="noopener"><b>dietary4u.mfds.go.kr</b></a> 접속</li>
+<li>우리 구 센터 선택 (예: 영등포구, 강남구)</li>
+<li>센터 자료실에서 월별 식단표, 표준레시피 게시글 열기</li>
+<li>첨부 파일(엑셀, zip) 받기</li>
+</ol>
+<p>센터에 따라 첨부 파일은 회원가입과 로그인을 해야 받을 수 있어요. 영등포구 센터가 그랬어요.</p></div></div>
+<div class="card"><h3>어떤 파일이 있나요</h3><div class="body"><p>식단표(한 달 메뉴 달력)와 표준레시피(메뉴별 재료, 1인 제공량, 조리방법)가 따로 올라와요. 일반형, 죽 포함형처럼 식단 종류가 나뉜 센터도 있어요. 날짜와 끼니(오전간식, 점심, 오후간식)별로 정리돼 있어요.</p></div></div>
+</div>
+</div></section>
+
+<section id="read" style="--c:var(--pink)"><div class="wrap">
+<div class="sec-h"><span>3</span></div>
+<h2>표준레시피 파일 읽는 법</h2>
+<div class="grid two">
+<div class="card"><h3>'1인 제공량(g) 1-2세' 열</h3><div class="body"><p>만 1~2세 아이 한 명이 한 끼에 먹는 양이에요. 간장, 소금, 된장도 g으로 적혀 있어요. 집에서 같은 메뉴를 할 때 아기 몫 양념을 여기서 보면 돼요.</p></div></div>
+<div class="card"><h3>'조리방법' 열</h3><div class="body"><p>순서대로 따라 하면 되는 레시피예요. "소금 대신 새우젓", "맑은국 염도 0.3% 이하"처럼 간을 줄이는 안내가 같이 적힌 센터도 있어요.</p></div></div>
+</div>
+<div class="card" style="margin-top:18px"><div class="body"><p><b>AI에게 맡기면</b> "이 엑셀에서 날짜별로 1-2세 간장, 소금, 된장 양을 더해서 표로 만들어 줘" 한 줄이면 한 달 치 양념표가 나와요.</p></div></div>
+</div></section>
+
+<section id="result" style="--c:var(--mint)"><div class="wrap">
+<div class="sec-h"><span>참고</span></div>
+<h2>제가 75일 치를 더해 봤더니</h2>
+<p class="sec-sub">영등포구 어린이급식관리지원센터 일반형 표준레시피, 2026년 10~12월 75일, 만 1~2세 1인분, 어린이집 급식(오전간식+점심+오후간식) 기준이에요.</p>
+<div class="stats">
+<div class="stat"><b>0일</b><span>간을 안 한 날</span></div>
+<div class="stat"><b>약 2g</b><span>간장, 하루 중간값</span></div>
+<div class="stat"><b>0.13g</b><span>소금, 하루 중간값</span></div>
+<div class="stat"><b>72/75일</b><span>간장이 들어간 날</span></div>
+</div>
+<p class="sec-sub" style="margin-top:16px">양념 무게이고 나트륨 양이 아니에요. 집 아침, 저녁은 빠져 있고, 김치처럼 양념이 따로 안 적힌 메뉴는 0으로 잡혔어요.</p>
+</div></section>
+
+<footer><div class="wrap">
+<span><b>출처</b> 영등포구 어린이급식관리지원센터 표준레시피 엑셀(2026년 10~12월, 일반형). 센터와 포털 화면 구성은 2026년 11~12월에 본 기준이라 바뀔 수 있어요.</span>
+<span>만든 사람 <a href="https://www.instagram.com/youbean.ko/" rel="noopener"><b>동글마미 @youbean.ko</b></a></span>
+</div></footer>
+</body></html>

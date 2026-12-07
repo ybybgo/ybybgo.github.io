@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Claude Code 캡컷 연동 세팅 | 촬영본으로 캡컷 초안 자동 만들기 - youbean.ko</title>
-<meta name="description" content="Claude Code로 PC 캡컷 프로젝트를 자동으로 만드는 세팅 방법. 초안 폴더 위치(Mac·Windows), 기준 프로젝트, 규칙 파일, 첫 요청 예시, 주의할 점.">
+<title>Claude Code로 캡컷 릴스 초안 만들기 | 촬영본만 주면 자동 편집 - youbean.ko</title>
+<meta name="description" content="촬영본 폴더만 알려 주면 Claude Code가 컷과 자막을 넣어 릴스를 만들어요. 영상 파일 대신 캡컷 프로젝트로 받으면 자막·컷 길이를 직접 고칠 수 있어요. 복붙 요청문과 규칙 3줄.">
 <link rel="canonical" href="https://ybybgo.github.io/claude-capcut/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="촬영본만 주면 캡컷 초안까지 | youbean.ko">
-<meta property="og:description" content="Claude Code × PC 캡컷 세팅 5단계와 주의할 점.">
+<meta property="og:description" content="촬영본 폴더만 알려 주면 캡컷 초안까지. 복붙 요청문 포함.">
 <meta property="og:url" content="https://ybybgo.github.io/claude-capcut/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
@@ -114,63 +114,73 @@ footer b{color:var(--ink)}
 </style><style>code{font-size:14px;background:#F1EFE6;border:1px solid #ccc;padding:2px 5px;word-break:break-all}footer{padding:24px 0;font-size:13px;color:var(--muted)}footer span{display:block;margin-bottom:6px}.card ul li{margin-bottom:4px}</style></head><body>
 <header class="top"><div class="wrap"><span>youbean.ko</span><a href="https://ybybgo.github.io/">도구 모음</a></div></header>
 <div class="hero"><div class="wrap">
-<span class="eyebrow">자료 나눔 · Claude Code × PC 캡컷</span>
+<span class="eyebrow">자료 나눔 · Claude Code로 릴스 만들기</span>
 <h1>촬영본만 주면<br><mark>캡컷 초안</mark>까지</h1>
-<p class="lead">Claude Code가 PC 캡컷에 바로 열리는 프로젝트를 만들어 줘요. 컷, 자막, 번호 라벨이 트랙마다 살아 있어서 나는 열어서 다듬기만 하면 돼요. 세팅 순서와 꼭 지킬 규칙을 정리했어요.</p>
-<div class="chips"><a href="#how">어떻게 되나</a><a href="#setup">세팅 5단계</a><a href="#prompt">첫 요청 예시</a><a href="#care">주의할 점</a></div>
+<p class="lead">찍어 둔 영상 폴더만 알려 주면, Claude Code가 컷을 고르고 자막을 넣어 릴스를 만들어 와요. 영상 파일로 받아도 되고, 캡컷 프로젝트로 받아도 돼요.</p>
+<div class="chips"><a href="#choose">어떻게 받을까</a><a href="#steps">시키는 순서</a><a href="#prompt">복붙 요청문</a><a href="#appendix">부록</a></div>
 </div></div>
 
-<section id="how" style="--c:var(--yellow)"><div class="wrap">
-<div class="sec-h"><span>원리</span></div>
-<h2>화면을 클릭하지 않고, 프로젝트 파일을 만들어요</h2>
-<p class="sec-sub">캡컷 PC 앱은 프로젝트(초안)를 내 컴퓨터 폴더에 파일로 저장해요. Claude Code가 이 폴더에 새 프로젝트를 만들어 두면, 캡컷을 열었을 때 목록에 그대로 떠요.</p>
+<section id="choose" style="--c:var(--yellow)"><div class="wrap">
+<div class="sec-h"><span>먼저</span></div>
+<h2>캡컷 없이도 돼요. 그런데 캡컷이 편해요</h2>
+<p class="sec-sub">"이 클립으로 이런 자막 넣어서 15초 릴스 만들어 줘"라고만 해도 완성 영상이 나와요. 캡컷 프로젝트로 받으면 소소한 수정을 내가 바로 할 수 있다는 게 달라요.</p>
 <div class="grid two">
-<div class="card"><h3>화면 제어 방식</h3><div class="body"><p>AI가 마우스와 키보드를 잡고 캡컷을 직접 클릭해요. 그동안 컴퓨터를 같이 쓸 수 없고 느려요. 화면 녹화처럼 앱을 꼭 눌러야 하는 일에만 써요.</p></div></div>
-<div class="card"><h3>파일 방식 (이 가이드)</h3><div class="body"><p>AI가 프로젝트 파일만 써요. 캡컷을 건드리지 않으니 그동안 나는 노트북으로 다른 일을 해요. 결과는 편집 가능한 타임라인이에요(구운 영상 아님).</p></div></div>
+<div class="card"><h3>🎞️ 영상 파일로 받기</h3><div class="body"><p>바로 올릴 수 있는 mp4가 나와요. 대신 자막 오타 하나, 컷 0.5초만 고치고 싶어도 다시 요청해서 새로 만들어야 해요.</p></div></div>
+<div class="card"><h3>✂️ 캡컷 프로젝트로 받기</h3><div class="body"><p>캡컷을 열면 컷과 자막이 따로따로 살아 있는 타임라인이 있어요. 자막 글자, 컷 길이, 순서를 내가 손으로 바로 고쳐요. 다시 요청할 필요가 없어요.</p></div></div>
 </div>
 </div></section>
 
-<section id="setup" style="--c:var(--sky)"><div class="wrap">
-<div class="sec-h"><span>세팅 5단계</span></div>
-<h2>처음 한 번만 해 두면 돼요</h2>
+<section id="steps" style="--c:var(--sky)"><div class="wrap">
+<div class="sec-h"><span>시키는 순서</span></div>
+<h2>3단계면 끝나요</h2>
+<p class="sec-sub">Claude Code 설치와 규칙 문서(CLAUDE.md)가 아직이라면 <a href="https://ybybgo.github.io/ai-custom-setup/guide/"><b>첫 세팅 가이드</b></a>부터 보고 오세요. 캡컷은 PC·맥용 데스크톱 앱이 깔려 있으면 돼요.</p>
 <div class="grid">
-<div class="card"><h3>1. 기준 프로젝트 하나를 손으로 만들기</h3><div class="body"><p>내 릴스 하나를 캡컷에서 직접 만들어 두세요. 자막 폰트·크기·그림자, 번호 라벨 색, 자막 위치가 이 프로젝트에서 복사돼요. 가장 반응 좋았던 릴스로 하면 톤이 그대로 이어져요.</p></div></div>
-<div class="card"><h3>2. 초안 폴더 위치 알려 주기</h3><div class="body">
-<p><span class="lbl">Mac</span><br><code>~/Movies/CapCut/User Data/Projects/com.lveditor.draft</code></p>
-<p><span class="lbl">Windows</span><br><code>%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft</code></p>
-<p>기본 위치예요. 바꿨다면 캡컷 설정의 초안 저장 위치를 확인해 Claude에게 알려 주세요.</p></div></div>
-<div class="card"><h3>3. 원본 영상 폴더 정하기</h3><div class="body"><p>폰에서 옮긴 영상·사진을 영문 이름 폴더 하나에 모아 두세요. 클라우드 동기화 폴더는 파일 잠금 때문에 덮어쓰기가 실패할 수 있어서 피하는 게 좋아요. 폴더를 안 정해도 "최근 3개월 중 이 제품 나오는 영상 골라 줘"처럼 고르는 일부터 맡길 수 있어요.</p></div></div>
-<div class="card"><h3>4. 규칙 파일(CLAUDE.md)에 적어 둘 것</h3><div class="body"><ul style="padding-left:1.2em">
-<li>있는 프로젝트는 지우거나 덮어쓰지 않기. 항상 새 이름으로 만들기</li>
-<li>고치기 전에 프로젝트 폴더 백업하기</li>
-<li>원본은 자르기만 하고 클립을 따로 두기, 자막은 텍스트 트랙으로</li>
-<li>내가 연 프로젝트는 읽기만 하기</li>
-<li>내 폰트에 없는 글자 쓰지 않기</li>
-</ul></div></div>
-<div class="card"><h3>5. 첫 요청 보내기</h3><div class="body"><p>아래 예시처럼 소재, 길이, 구성, 기준 프로젝트 이름을 한 번에 말해 주세요. 끝나면 캡컷을 열어 목록에서 새 프로젝트를 확인하면 돼요.</p></div></div>
+<div class="card"><h3>1. 영상 고르기도 맡겨요</h3><div class="body"><p>클립을 직접 골라 폴더에 넣어 줘도 되고, "최근 3개월 사진첩에서 이 제품 나오는 영상 골라 줘"처럼 고르는 일부터 맡겨도 돼요. 클라우드 폴더라면 '항상 이 기기에 유지'로 받아 두세요.</p></div></div>
+<div class="card"><h3>2. 요청문 한 번 보내기</h3><div class="body"><p>길이, 첫 장면, 자막 규칙을 한 번에 말해요. 예전에 만든 캡컷 릴스가 있으면 이름만 알려 주세요. 그 자막 글꼴·크기·위치를 따라 만들어요. 없으면 기본 자막으로 만들고, 마음에 든 결과를 다음부터 기준으로 쓰면 돼요.</p></div></div>
+<div class="card"><h3>3. 캡컷 열어서 다듬기</h3><div class="body"><p>캡컷 첫 화면 목록에 새 프로젝트가 떠요. 열어서 자막 글자, 컷 길이만 손보고 내보내면 끝이에요. 나레이션 대본도 같이 받아 두면 녹음만 얹으면 돼요.</p></div></div>
 </div>
 </div></section>
 
 <section id="prompt" style="--c:var(--pink)"><div class="wrap">
-<div class="sec-h"><span>첫 요청 예시</span></div>
-<h2>이렇게 말하면 돼요</h2>
-<div class="card"><div class="body"><p style="white-space:pre-line">"Movies/아기식사 폴더 영상으로 20초 릴스 초안 만들어 줘.
-'○○ 릴스' 프로젝트 스타일 그대로 쓰고, 새 이름으로 만들어.
-첫 컷은 아기가 먹는 장면, 번호 라벨 3개, 마지막은 '저장해두세요'.
-자막은 한 컷에 한 줄, 내 말투로. 나레이션 대본도 같이 줘."</p></div></div>
+<div class="sec-h"><span>복붙 요청문</span></div>
+<h2>그대로 붙여 넣어 보세요</h2>
+<div class="grid">
+<div class="card"><h3>캡컷 프로젝트로</h3><div class="body"><p style="white-space:pre-line">[폴더]의 영상으로 25초 릴스 초안을 캡컷에 새 프로젝트로 만들어줘.
+첫 3초는 움직임 있는 컷, 자막은 컷당 한 줄.
+원본 클립은 통째로 올리고 구간만 잘라줘.
+자막 스타일은 내 캡컷 프로젝트 '[이름]'을 따라줘. 나레이션 대본도 같이.</p></div></div>
+<div class="card"><h3>영상 파일로</h3><div class="body"><p style="white-space:pre-line">[폴더]의 영상으로 15초 릴스용 세로 영상을 mp4로 만들어줘.
+자막은 '[문장1]', '[문장2]', '[문장3]' 순서로, 한 컷에 한 줄.
+자막은 화면 위 12%, 아래 25%를 피해서 넣어줘.</p></div></div>
+</div>
 </div></section>
 
-<section id="care" style="--c:var(--mint)"><div class="wrap">
-<div class="sec-h"><span>주의할 점</span></div>
-<h2>이건 꼭 알고 쓰세요</h2>
+<section id="rules" style="--c:var(--mint)"><div class="wrap">
+<div class="sec-h"><span>규칙 문서에 넣을 3줄</span></div>
+<h2>한 번 적어 두면 사고가 안 나요</h2>
 <div class="grid two">
-<div class="card"><h3>공식 기능이 아니에요</h3><div class="body"><p>캡컷이 공개한 연동이 아니라 저장 파일 구조를 이용하는 방법이에요. 캡컷 업데이트로 구조가 바뀌면 안 될 수 있고, 일부 버전은 앱이 만든 초안 파일을 암호화해요. 새 프로젝트를 만드는 건 대체로 되지만, 막히면 버전을 확인하세요.</p></div></div>
-<div class="card"><h3>고칠 땐 캡컷을 끄고</h3><div class="body"><p>새 프로젝트를 만드는 건 캡컷이 켜져 있어도 돼요. 하지만 이미 연 프로젝트를 파일로 고치면, 캡컷이 저장하면서 그 수정을 덮어써요. 고칠 땐 캡컷을 끄고 백업한 뒤에 하세요.</p></div></div>
+<div class="card"><h3>✂️ 원본은 살려두기</h3><div class="body"><p>통째로 올리고 구간만 잘라야 앞뒤를 내가 늘이고 줄일 수 있어요.</p></div></div>
+<div class="card"><h3>💾 새 이름, 고치기 전 백업</h3><div class="body"><p>AI가 프로젝트를 다시 만들다 내 수정본이 날아간 적이 있어요. "있는 프로젝트는 덮어쓰지 말고 새 이름으로, 고칠 땐 백업 먼저".</p></div></div>
+<div class="card"><h3>📱 자막 위치</h3><div class="body"><p>인스타 화면은 위 약 12%, 아래 약 25%가 아이콘·캡션에 가려요.</p></div></div>
+<div class="card"><h3>🔤 글꼴에 없는 글자</h3><div class="body"><p>글꼴에 따라 가운뎃점(·) 같은 글자가 빈칸으로 나와요. 한 번 겪으면 "이 글자 쓰지 않기"로 적어 두세요.</p></div></div>
+</div>
+</div></section>
+
+<section id="appendix" style="--c:var(--lilac)"><div class="wrap">
+<div class="sec-h"><span>부록</span></div>
+<h2>궁금한 분만</h2>
+<div class="grid">
+<div class="card"><h3>어떻게 되는 건가요?</h3><div class="body"><p>캡컷 데스크톱 앱은 프로젝트를 내 컴퓨터 폴더에 파일로 저장해요. Claude Code가 이 폴더에 새 프로젝트 파일을 써 두면 캡컷 목록에 그대로 떠요. AI가 마우스로 캡컷 화면을 누르는 방식이 아니라서, 조립하는 동안 노트북을 그대로 쓸 수 있어요.</p></div></div>
+<div class="card"><h3>캡컷 프로젝트 폴더 위치</h3><div class="body">
+<p><span class="lbl">Mac</span><br><code>~/Movies/CapCut/User Data/Projects/com.lveditor.draft</code></p>
+<p><span class="lbl">Windows</span><br><code>%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft</code></p>
+<p>기본 위치예요. 보통은 Claude가 알아서 찾아요. 위치를 바꿨다면 캡컷 설정에서 확인해 알려 주세요.</p></div></div>
+<div class="card"><h3>주의할 점</h3><div class="body"><p>캡컷이 공개한 연동 기능이 아니라 저장 파일 구조를 이용하는 방법이에요. 캡컷 업데이트로 구조가 바뀌면 안 될 수 있어요. 또 이미 열려 있는 프로젝트를 파일로 고치면 캡컷이 저장하면서 덮어써요. 고칠 땐 캡컷을 끄고 하라고 규칙 문서에 적어 두세요.</p></div></div>
 </div>
 </div></section>
 
 <footer><div class="wrap">
-<span><b>경로 출처</b> 캡컷 초안 기본 위치·암호화 관련: <a href="https://raw.githubusercontent.com/renezander030/capcut-cli/master/docs/version-support.md" rel="noopener">capcut-cli 버전 지원 문서</a>. 실제 사용은 Mac 캡컷 데스크톱에서 2026년 10~12월에 확인했어요.</span>
+<span><b>출처</b> 캡컷 프로젝트 기본 위치: <a href="https://raw.githubusercontent.com/renezander030/capcut-cli/master/docs/version-support.md" rel="noopener">capcut-cli 버전 지원 문서</a>. 실제 사용은 맥 캡컷 데스크톱에서 2026년 10~12월에 확인했어요.</span>
 <span>만든 사람 <a href="https://www.instagram.com/youbean.ko/" rel="noopener"><b>동글마미 @youbean.ko</b></a></span>
 </div></footer>
 </body></html>
